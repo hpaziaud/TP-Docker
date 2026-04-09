@@ -1,0 +1,19 @@
+version: "3"
+
+services:
+  redis:
+    image: redis
+
+  hasher:
+    build: ./hasher
+
+  rng:
+    build: ./rng
+
+  webui:
+    build: ./webui
+    ports:
+      - "8000:80"
+
+  worker:
+    build: ./worker
